@@ -35,7 +35,7 @@ Initial scene preparation time is excluded from the APSR result. Performance imp
 - Automatic scene refresh
 - Custom frame range and frame step
 - Custom output directory and file naming
-- EXR, PNG, and JPG output options
+- EXR, PNG, and JPG output options (format support depends on the Arnold RenderView version)
 - Skip existing frames and resume interrupted sequences
 - Automatic save retry mechanism
 - Configurable rendering timeout
@@ -58,11 +58,11 @@ Tested environment:
 | Python UI Framework | PySide6 |
 | GPU | NVIDIA GeForce RTX 4070 Laptop GPU |
 
-Other Maya and Arnold versions may work but have not been officially tested.
+Other Maya and Arnold versions may work but have not been tested. The working sequence was reported on the configuration above; individual output formats and other configurations have not been independently verified. Test a few frames in your environment before a long render.
 
 ## Installation
 
-1. Download the Python script from this repository.
+1. Download [arnold_ipr_sequence_renderer.py](arnold_ipr_sequence_renderer.py) from this repository (or use **Code → Download ZIP**).
 2. Open Autodesk Maya.
 3. Open **Windows → General Editors → Script Editor**.
 4. Switch to the Python tab.
@@ -133,7 +133,9 @@ The process repeats while maintaining the IPR session, avoiding explicit full-sc
 - Complex geometry, lighting, material, and simulation animations have not been extensively tested.
 - Render completion detection depends on Arnold RenderView's internal UI status.
 - Future Maya or Arnold updates may affect compatibility.
-- Existing frame detection does not validate image integrity.
+- Existing frame detection checks only whether the file is non-empty; it does not validate image integrity.
+- When **Skip Existing Frames** is disabled, existing output files with matching names may be overwritten.
+- Completion detection depends on the English Arnold RenderView status text and its format; other versions or interface languages may not work.
 - Arnold RenderView must remain open and visible during rendering.
 - Manual scene modifications during rendering may interrupt the process.
 - RenderView output may differ from production rendering in some configurations.
